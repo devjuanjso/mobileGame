@@ -1,0 +1,4 @@
+# Garante LF para shell scripts e Dockerfile mesmo em hosts Windows
+*.sh        text eol=lf
+Dockerfile  text eol=lf
+entrypoint* text eol=lf

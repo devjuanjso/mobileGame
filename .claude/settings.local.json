@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(Out-File *)",
+      "Bash(docker --version)",
+      "Bash(docker compose *)",
+      "PowerShell(docker compose version *)",
+      "PowerShell($bytes = [System.IO.File]::ReadAllBytes\\(\"C:\\\\Users\\\\juan.santos\\\\Documents\\\\mobileGame\\\\backend\\\\entrypoint.sh\"\\); $crlf = 0; $lf = 0; for \\($i = 0; $i -lt $bytes.Length; $i++\\) { if \\($bytes[$i] -eq 0x0A\\) { if \\($i -gt 0 -and $bytes[$i-1] -eq 0x0D\\) { $crlf++ } else { $lf++ } } }; \"LF: $lf, CRLF: $crlf\")",
+      "PowerShell(wsl -l -v 2>&1; \"---\"; wsl -d Ubuntu -- bash -lc \"uname -a; which docker; docker --version 2>&1; ls -la /mnt/c/Users/juan.santos/Documents/mobileGame 2>&1 | head -5\")",
+      "PowerShell(wsl -d Ubuntu-22.04 -- bash -lc \"echo '=== docker ==='; which docker || echo 'sem docker'; docker --version 2>&1; echo; echo '=== compose ==='; docker compose version 2>&1; echo; echo '=== projeto ==='; ls /mnt/c/Users/juan.santos/Documents/mobileGame 2>&1; echo; echo '=== home ==='; pwd; whoami\")",
+      "PowerShell(wsl -d Ubuntu-22.04 -- bash -lc \"cd /mnt/c/Users/juan.santos/Documents/mobileGame && docker compose up --build 2>&1\")",
+      "PowerShell(try { $r = Invoke-WebRequest http://localhost:8000/admin/login/ -UseBasicParsing -TimeoutSec 5; \"ADMIN status: $\\($r.StatusCode\\)\" } catch { \"ADMIN ERR: $_\" })",
+      "PowerShell(try { $r = Invoke-RestMethod -Method Post http://localhost:8000/api/auth/anonymous/ -TimeoutSec 5; \"AUTH user_id=$\\($r.user_id\\) username=$\\($r.username\\) has_token=$\\([bool]$r.access\\)\" } catch { \"AUTH ERR: $_\" })",
+      "PowerShell(wsl -d Ubuntu-22.04 -- bash -lc \"cd /mnt/c/Users/juan.santos/Documents/mobileGame && docker compose down 2>&1; echo '---'; docker compose ps 2>&1\")"
+    ]
+  }
+}
